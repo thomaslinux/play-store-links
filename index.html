@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f4f9; display: flex; flex-direction: column; align-items: center; padding: 30px 15px; margin: 0; }
+  a { display: block; width: 100%; max-width: 340px; background: #0078d4; color: #fff; padding: 16px; margin: 8px 0; border-radius: 10px; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  a:active { background: #005a9e; }
+</style>
+</head>
+<body>
+<script>
+const p = new URLSearchParams(location.search).get('id');
+if (p) {
+  p.split(',').forEach(id => {
+    const a = document.createElement('a');
+    a.href = 'https://play.google.com/store/apps/details?id=com.' + id;
+    a.textContent = id;
+    document.body.append(a, document.createElement('br'));
+  });
+}
+</script>
+</body>
+</html>
