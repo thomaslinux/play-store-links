@@ -5,21 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   body { font-family: system-ui, sans-serif; background: #f4f4f9; display: flex; flex-direction: column; align-items: center; padding: 30px 15px; margin: 0; }
-  a { display: block; width: 100%; max-width: 340px; background: #0078d4; color: #fff; padding: 16px; margin: 8px 0; border-radius: 10px; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  #list, #add-box { width: 100%; max-width: 340px; }
+  a, button { display: block; width: 100%; box-sizing: border-box; background: #0078d4; color: #fff; padding: 16px; margin: 8px 0; border-radius: 10px; font-weight: 600; border: none; font-size: 16px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
   a:visited { background: #107c41; }
-  a:active { background: #005a9e; }
+  a:active, button:active { background: #005a9e; }
+  #toggle { background: #e1dfdd; color: #333; margin-top: 16px; }
+  #add-box { display: none; margin-top: 8px; }
+  input { width: 100%; box-sizing: border-box; padding: 14px; border: 1px solid #ccc; border-radius: 10px; font-size: 14px; margin-bottom: 8px; }
 </style>
 </head>
 <body>
+<div id="list"></div>
+<button id="toggle" onclick="box.style.display='block';this.style.display='none';inp.focus()">+ Add an application</button>
+<div id="add-box">
+  <input id="inp" type="url" placeholder="https://google.com">
+  <button onclick="addApp()">Add</button>
+</div>
 <script>
-const p = new URLSearchParams(location.search).get('id');
-if (p) {
-  p.split(',').forEach(id => {
-    const a = document.createElement('a');
-    a.href = 'https://play.google.com/store/apps/details?id=com.' + id;
-    a.textContent = id;
-    document.body.append(a, document.createElement('br'));
-  });
+const params = new URLSearchParams(location.search);
+let ids = params.get('id') ? params.get('id').split(',').filter(Boolean) : [];
+const list = document.getElementById('list'), box = document.getElementById('add-box'), inp = document.getElementById('inp');
+
+function render(id) {
+  const a = document.createElement('a');
+  a.href = 'https://play.google.com/store/apps/details?id=com.' + id;
+  a.textContent = id;
+  list.append(a);
+}
+
+ids.forEach(render);
+
+function addApp() {
+  let val = inp.value.trim();
+  const match = val.match(/id=([^&]+)/);
+  val = (match ? match[1] : val).replace(/^com\./, '');
+  if (val && !ids.includes(val)) {
+    ids.push(val);
+    render(val);
+    history.replaceState(null, '', '?id=' + ids.join(','));
+  }
+  inp.value = '';
+  box.style.display = 'none';
+  document.getElementById('toggle').style.display = 'block';
 }
 </script>
 </body>
