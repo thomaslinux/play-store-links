@@ -6,6 +6,9 @@
 <style>
   body { font-family: system-ui, sans-serif; background: #f4f4f9; display: flex; flex-direction: column; align-items: center; padding: 30px 15px; margin: 0; }
   #list, #add-box, .actions { width: 100%; max-width: 340px; }
+  .item { display: flex; gap: 8px; margin: 8px 0; }
+  .item a { margin: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .del { width: auto; margin: 0; padding: 0 18px; background: #d13438; flex-shrink: 0; }
   a, button { display: block; width: 100%; box-sizing: border-box; background: #0078d4; color: #fff; padding: 16px; margin: 8px 0; border-radius: 10px; font-weight: 600; border: none; font-size: 16px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
   a:visited { background: #107c41; }
   a:active, button:active { background: #005a9e; }
@@ -13,7 +16,8 @@
   .actions button { margin: 0; flex: 1 1 45%; }
   #toggle { background: #e1dfdd; color: #333; flex-basis: 100%; }
   #copy { background: #2b88d8; }
-  #clear { background: #d13438; }
+  #clear, .item .del { background: #d13438; }
+  #clear:active, .item .del:active { background: #a4262c; }
   #add-box { display: none; margin-top: 8px; }
   textarea { width: 100%; box-sizing: border-box; padding: 14px; border: 1px solid #ccc; border-radius: 10px; font-size: 14px; margin-bottom: 8px; font-family: inherit; resize: vertical; }
 </style>
@@ -35,11 +39,30 @@ const params = new URLSearchParams(location.search);
 let ids = params.get('id') ? params.get('id').split(',').filter(Boolean) : [];
 const list = document.getElementById('list'), box = document.getElementById('add-box'), inp = document.getElementById('inp'), actions = document.getElementById('actions'), copyBtn = document.getElementById('copy');
 
+function updateUrl() {
+  history.replaceState(null, '', ids.length ? '?id=' + ids.join(',') : location.pathname);
+}
+
 function render(id) {
+  const row = document.createElement('div');
+  row.className = 'item';
+
   const a = document.createElement('a');
   a.href = 'https://play.google.com/store/apps/details?id=com.' + id;
   a.textContent = id;
-  list.append(a);
+
+  const del = document.createElement('button');
+  del.className = 'del';
+  del.textContent = '✕';
+  del.title = 'Remove';
+  del.onclick = () => {
+    ids = ids.filter(item => item !== id);
+    row.remove();
+    updateUrl();
+  };
+
+  row.append(a, del);
+  list.append(row);
 }
 
 ids.forEach(render);
@@ -53,7 +76,7 @@ function addApp() {
       render(val);
     }
   });
-  if (ids.length) history.replaceState(null, '', '?id=' + ids.join(','));
+  updateUrl();
   inp.value = '';
   box.style.display = 'none';
   actions.style.display = 'flex';
@@ -68,7 +91,7 @@ function copyLink() {
 function clearAll() {
   ids = [];
   list.innerHTML = '';
-  history.replaceState(null, '', location.pathname);
+  updateUrl();
 }
 </script>
 </body>
