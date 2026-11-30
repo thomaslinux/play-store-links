@@ -4,147 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-
-body {
-  background-color: #1a2a44;
-  color: #d1d1d1;
-  font-family: 'VT323', monospace;
-  font-size: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 40px;
-  text-transform: uppercase;
-}
-
-h1 {
-  color: #ff4444;
-  font-size: 48px;
-  margin-bottom: 30px;
-  text-align: center;
-}
-
-/* Removed all styling from #list as requested */
-#list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px; /* Creates the gap between the cards seen in screenshot */
-}
-
-.item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px;
-  background-color: #253a5e;
-  border: 4px solid #d1d1d1; /* Individual card borders */
-  width: 400px;
-  max-width: 90vw;
-  box-shadow: 8px 8px 0px #0d1a30;
-  transition: transform 0.1s ease, background-color 0.1s ease, box-shadow 0.1s ease;
-  cursor: pointer;
-}
-
-.item:hover {
-  transform: translateY(-2px);
-  background-color: #2a426d;
-  /* Inset shadow prevents duplicate outer outlines */
-  box-shadow: inset 0 0 0 4px #ff4444, 8px 8px 0px #0d1a30;
-}
-
-.item a {
-  color: #ffffff;
-  text-decoration: none;
-  flex-grow: 1;
-  pointer-events: none;
-}
-
-.del {
-  background-color: #1a2a44;
-  color: #ff4444;
-  border: 4px solid #d1d1d1;
-  font-family: 'VT323', monospace;
-  font-size: 20px;
-  width: 34px;
-  height: 34px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: auto;
-  transition: all 0.1s ease;
-  box-shadow: 2px 2px 0px #000;
-  margin-left: 15px; /* Ensures button is not touching the text */
-}
-
-.del:hover {
-  background-color: #ff4444;
-  color: #ffffff;
-  border-color: #ffffff;
-  transform: scale(1.1);
-  box-shadow: 4px 4px 0px #000;
-}
-
-.del:active {
-  transform: scale(0.9);
-  box-shadow: 0px 0px 0px #000;
-}
-
-.actions {
-  margin-top: 30px;
-  display: flex;
-  gap: 15px;
-  justify-content: center;
-}
-
-button {
-  background-color: #d1d1d1;
-  color: #1a2a44;
-  border: 4px solid #ffffff;
-  font-family: 'VT323', monospace;
-  font-size: 20px;
-  padding: 5px 15px;
-  cursor: pointer;
-  text-transform: uppercase;
-  box-shadow: 4px 4px 0px #0d1a30;
-  transition: all 0.1s ease;
-}
-
-button:hover {
-  background-color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 6px 6px 0px #0d1a30;
-}
-
-button:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #0d1a30;
-}
-
-#add-box {
-  margin-top: 20px;
-  display: none;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-}
-
-textarea {
-  background-color: #0d1a30;
-  color: #ffffff;
-  border: 4px solid #d1d1d1;
-  font-family: 'VT323', monospace;
-  font-size: 20px;
-  padding: 10px;
-  width: 300px;
-  outline: none;
-  transition: border-color 0.1s ease;
-}
-
-textarea:focus {
-  border-color: #ff4444;
-}
+  body { font-family: system-ui, sans-serif; background: #f4f4f9; display: flex; flex-direction: column; align-items: center; padding: 30px 15px; margin: 0; }
+  #list, #add-box, .actions { width: 100%; max-width: 340px; }
+  .item { display: flex; gap: 8px; margin: 8px 0; }
+  .item a { margin: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .item .del { width: auto; margin: 0; padding: 0 18px; background: #d13438; flex-shrink: 0; }
+  a, button { display: block; width: 100%; box-sizing: border-box; background: #0078d4; color: #fff; padding: 16px; margin: 8px 0; border-radius: 10px; font-weight: 600; border: none; font-size: 16px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  a:visited { background: #107c41; }
+  a:active, button:active { background: #005a9e; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .actions button { margin: 0; flex: 1 1 45%; }
+  #toggle { background: #e1dfdd; color: #333; flex-basis: 100%; }
+  #copy { background: #2b88d8; }
+  #clear, .item .del { background: #d13438; }
+  #clear:active, .item .del:active { background: #a4262c; }
+  #add-box { display: none; margin-top: 8px; }
+  textarea { width: 100%; box-sizing: border-box; padding: 14px; border: 1px solid #ccc; border-radius: 10px; font-size: 14px; margin-bottom: 8px; font-family: inherit; resize: vertical; }
 </style>
 </head>
 <body>
