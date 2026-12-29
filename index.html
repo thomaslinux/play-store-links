@@ -54,7 +54,9 @@ function render(id) {
   row.className = 'item';
 
   const a = document.createElement('a');
-  a.href = 'https://play.google.com/store/apps/details?id=com.' + id;
+  // Check if it already starts with fr. or org., otherwise prepend com.
+  const fullId = /^(fr|org|net|io)\./.test(id) ? id : 'com.' + id;
+  a.href = 'https://play.google.com/store/apps/details?id=' + fullId;
   a.textContent = id;
 
   const del = document.createElement('button');
@@ -76,6 +78,7 @@ ids.forEach(render);
 function addApp() {
   inp.value.split(/[\s,]+/).forEach(item => {
     const match = item.trim().match(/id=([^&]+)/);
+    // Still strip com. to keep URLs short, while leaving fr. and org. untouched
     const val = (match ? match[1] : item.trim()).replace(/^com\./, '');
     if (val && !ids.includes(val)) {
       ids.push(val);
